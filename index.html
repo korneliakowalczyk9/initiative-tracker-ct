@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A fictional, Confluence-style operational initiative tracking table."
+    />
+    <title>Initiative Tracker</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <h1 class="sr-only">Initiative Tracker</h1>
+
+      <section class="table-frame" aria-label="Initiative tracking table">
+        <div class="table-scroll" tabindex="0">
+          <table class="initiative-table">
+            <colgroup>
+              <col class="col-edit" />
+              <col class="col-show" />
+              <col class="col-overall" />
+              <col class="col-id" />
+              <col class="col-name" />
+              <col class="col-initiative-status" />
+              <col class="col-outcome" />
+              <col class="col-date" />
+              <col class="col-date" />
+              <col class="col-project" />
+              <col class="col-business-unit" />
+              <col class="col-contact" />
+              <col class="col-owner" />
+              <col class="col-status" />
+              <col class="col-status-date" />
+              <col class="col-days" />
+              <col class="col-details" />
+              <col class="col-actions" />
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col">Edit</th>
+                <th scope="col">Show</th>
+                <th scope="col">Overall Status</th>
+                <th scope="col">Initiative ID</th>
+                <th scope="col">Initiative Name</th>
+                <th scope="col">Initiative Status</th>
+                <th scope="col">Outcome</th>
+                <th scope="col">Date Updated</th>
+                <th scope="col">Date Due</th>
+                <th scope="col">Project</th>
+                <th scope="col">Business Unit</th>
+                <th scope="col">Operational Contact</th>
+                <th scope="col">Business Owner</th>
+                <th scope="col">Status</th>
+                <th scope="col">Status Change Date</th>
+                <th scope="col">Days Since Change</th>
+                <th scope="col">Details / Roadblocks</th>
+                <th scope="col">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="initiative-rows"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <dialog class="details-dialog" id="details-dialog">
+      <form method="dialog" class="dialog-shell">
+        <div class="dialog-header">
+          <div>
+            <span class="dialog-eyebrow">Initiative</span>
+            <h2 id="dialog-title">Initiative details</h2>
+          </div>
+          <button class="close-button" value="close" aria-label="Close details">Close</button>
+        </div>
+        <div class="dialog-content" id="dialog-content"></div>
+        <div class="dialog-footer">
+          <button class="primary-button" value="close">Done</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="edit-dialog" id="edit-dialog">
+      <form class="dialog-shell" id="edit-form">
+        <div class="dialog-header">
+          <div>
+            <span class="dialog-eyebrow">Local prototype</span>
+            <h2>Edit initiative</h2>
+          </div>
+          <button type="button" class="close-button" data-cancel-edit>Close</button>
+        </div>
+        <div class="edit-fields">
+          <label>
+            Initiative name
+            <input id="edit-name" name="name" required />
+          </label>
+          <label>
+            Operational contact
+            <input id="edit-contact" name="contact" required />
+          </label>
+          <label>
+            Business owner
+            <input id="edit-owner" name="owner" required />
+          </label>
+          <label class="edit-wide">
+            Details / roadblocks
+            <input id="edit-details" name="details" />
+          </label>
+          <label>
+            Overall status
+            <select id="edit-overall" name="overall">
+              <option>Sent</option>
+              <option>To Be Done</option>
+              <option>Cleared</option>
+            </select>
+          </label>
+          <label>
+            Status
+            <select id="edit-status" name="status">
+              <option>On Track</option>
+              <option>On Hold</option>
+              <option>Closed</option>
+              <option>QA</option>
+            </select>
+          </label>
+        </div>
+        <div class="dialog-footer">
+          <button type="button" class="secondary-button" data-cancel-edit>Cancel</button>
+          <button type="submit" class="primary-button">Save changes</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
